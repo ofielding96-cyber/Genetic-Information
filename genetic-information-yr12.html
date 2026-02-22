@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetic Information — Year 12 Biology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --border: #1e2d40;
+    --accent1: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --serif: 'Playfair Display', serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 30%, rgba(0,229,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 70%, rgba(16,185,129,0.08) 0%, transparent 60%);
+  }
+
+  .dna-strand {
+    position: absolute;
+    width: 100%; height: 100%;
+    top: 0; left: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent1);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+    background: linear-gradient(135deg, #fff 0%, var(--accent1) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 48px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-nav a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .hero-nav a:hover { border-color: var(--accent1); color: var(--accent1); background: rgba(0,229,255,0.06); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    padding-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .section-title-wrap { flex: 1; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .section h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+
+  /* ── KEY TERMS ── */
+  .key-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .term {
+    cursor: pointer;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .term:hover { background: rgba(255,255,255,0.08); transform: scale(1.05); }
+
+  .term-def {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e293b;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    width: 240px;
+    color: var(--text);
+    line-height: 1.5;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .term:hover .term-def { display: block; }
+
+  /* ── ACCORDION ── */
+  .accordion { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+
+  .acc-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .acc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+    user-select: none;
+  }
+
+  .acc-head:hover { background: rgba(255,255,255,0.04); }
+
+  .acc-arrow {
+    transition: transform 0.3s;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .acc-item.open .acc-arrow { transform: rotate(180deg); }
+
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+
+  .acc-item.open .acc-body { max-height: 800px; }
+
+  .acc-body-inner {
+    padding: 0 22px 22px;
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.8;
+  }
+
+  .acc-body-inner ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .acc-body-inner ul li::before {
+    content: '→ ';
+    color: var(--accent1);
+    font-family: var(--mono);
+  }
+
+  /* ── TABLE ── */
+  .bio-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 0.85rem;
+  }
+
+  .bio-table th {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .bio-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(30,45,64,0.6);
+    vertical-align: top;
+  }
+
+  .bio-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── PROCESS FLOW ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .flow-step {
+    flex: 1;
+    min-width: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step .step-num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .flow-step .step-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .flow-step .step-detail {
+    font-size: 0.75rem;
+    color: #64748b;
+  }
+
+  .flow-arrow {
+    color: var(--muted);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    padding: 0 4px;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    border-left: 4px solid;
+  }
+
+  /* ── COLORS per section ── */
+  .c1 { --sc: var(--accent1); }
+  .c2 { --sc: var(--accent2); }
+  .c3 { --sc: var(--accent3); }
+  .c4 { --sc: var(--accent4); }
+  .c5 { --sc: var(--accent5); }
+  .c6 { --sc: #ec4899; }
+
+  .section-tag { background: color-mix(in srgb, var(--sc) 15%, transparent); color: var(--sc); }
+  .card::before { background: var(--sc); }
+  .card:hover { border-color: var(--sc); box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px color-mix(in srgb, var(--sc) 20%, transparent); }
+  .highlight-box { background: color-mix(in srgb, var(--sc) 8%, transparent); border-color: var(--sc); }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { margin-top: 32px; }
+
+  .quiz-q {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-q p { font-weight: 500; margin-bottom: 14px; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .quiz-opt {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.02);
+    text-align: left;
+    color: var(--text);
+  }
+
+  .quiz-opt:hover { background: rgba(255,255,255,0.06); }
+  .quiz-opt.correct { background: rgba(16,185,129,0.15); border-color: var(--accent3); color: #6ee7b7; }
+  .quiz-opt.wrong { background: rgba(239,68,68,0.12); border-color: var(--accent5); color: #fca5a5; }
+  .quiz-opt:disabled { cursor: default; }
+
+  .quiz-feedback {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.82rem;
+    padding: 8px 14px;
+    border-radius: 6px;
+  }
+
+  .quiz-q.answered .quiz-feedback { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: var(--mono);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* SVG DNA */
+  svg.dna { position: absolute; top: 0; left: 50%; transform: translateX(-50%); opacity: 0.06; pointer-events: none; }
+
+  @media (max-width: 640px) {
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .section-header { flex-direction: column; gap: 8px; }
+    .section-num { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <svg class="dna" width="600" height="1000" viewBox="0 0 600 1000">
+    <defs>
+      <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00e5ff"/>
+        <stop offset="100%" stop-color="#7c3aed"/>
+      </linearGradient>
+    </defs>
+    <script>
+    </script>
+  </svg>
+
+  <div class="hero-label">Year 12 Biology · A-Level</div>
+  <h1>Genetic<br>Information</h1>
+  <p class="hero-sub">A complete study guide covering DNA, protein synthesis, genetic diversity & biodiversity</p>
+
+  <nav class="hero-nav">
+    <a href="#dna-genes">DNA & Genes</a>
+    <a href="#chromosomes">Chromosomes</a>
+    <a href="#rna-translation">RNA & Translation</a>
+    <a href="#transcription">Transcription</a>
+    <a href="#genetic-diversity">Genetic Diversity</a>
+    <a href="#biodiversity">Biodiversity</a>
+    <a href="#quiz">Quick Quiz</a>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 · DNA, Genes & Protein Synthesis
+══════════════════════════════════════ -->
+<section class="section c1" id="dna-genes">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">01</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Molecular Biology</span>
+      <h2>DNA, Genes &amp; Protein Synthesis</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>Core idea:</strong> DNA stores genetic information as a sequence of bases. Genes are sections of DNA that code for specific polypeptides (proteins). The process of converting this information into proteins is called the <em>central dogma</em>: DNA → RNA → Protein.
+    </div>
+  </div>
+
+  <div class="cards scroll-reveal">
+    <div class="card">
+      <div class="card-icon">🧬</div>
+      <h3>Structure of DNA</h3>
+      <p>DNA is a double helix made of two antiparallel polynucleotide strands. Each nucleotide contains a deoxyribose sugar, a phosphate group, and one of four nitrogenous bases: Adenine (A), Thymine (T), Guanine (G), Cytosine (C). Base pairing is complementary: A–T and G–C, held by hydrogen bonds.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔬</div>
+      <h3>What is a Gene?</h3>
+      <p>A gene is a specific sequence of DNA base pairs that codes for a polypeptide or a functional RNA molecule. Each triplet of bases (codon) codes for a specific amino acid. The genetic code is universal, degenerate (multiple codons per amino acid), and non-overlapping.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚙️</div>
+      <h3>Protein Synthesis Overview</h3>
+      <p>Protein synthesis occurs in two stages: <strong>transcription</strong> (DNA → mRNA in the nucleus) and <strong>translation</strong> (mRNA → polypeptide at the ribosome). The polypeptide folds into a functional protein with a specific 3D structure determining its function.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔗</div>
+      <h3>Hydrogen &amp; Phosphodiester Bonds</h3>
+      <p>The two DNA strands are held together by hydrogen bonds between complementary bases. Within each strand, nucleotides are joined by covalent phosphodiester bonds between the sugar of one nucleotide and the phosphate of the next, forming the sugar-phosphate backbone.</p>
+    </div>
+  </div>
+
+  <div class="scroll-reveal" style="margin-top:36px;">
+    <h3 style="font-family:var(--serif); font-size:1.2rem; margin-bottom:14px;">🔑 Key Terms — hover to reveal definitions</h3>
+    <div class="key-terms">
+      <span class="term">Antiparallel<span class="term-def">The two strands of DNA run in opposite directions: one 3'→5', the other 5'→3'.</span></span>
+      <span class="term">Complementary base pairing<span class="term-def">A always pairs with T (2 H-bonds); G always pairs with C (3 H-bonds).</span></span>
+      <span class="term">Codon<span class="term-def">A sequence of three mRNA bases that codes for a specific amino acid or a stop signal.</span></span>
+      <span class="term">Degenerate code<span class="term-def">Multiple codons can code for the same amino acid, providing redundancy.</span></span>
+      <span class="term">Template strand<span class="term-def">The strand of DNA used as a template during transcription; read 3'→5'.</span></span>
+      <span class="term">Polypeptide<span class="term-def">A chain of amino acids joined by peptide bonds; folds to form a protein.</span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 · DNA & Chromosomes
+══════════════════════════════════════ -->
+<section class="section c2" id="chromosomes">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">02</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Cell Biology</span>
+      <h2>DNA &amp; Chromosomes</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>Key concept:</strong> DNA is packaged into chromosomes within the nucleus. In eukaryotes, DNA is linear and wrapped around histone proteins to form nucleosomes. Prokaryotes have circular DNA and no histones.
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <table class="bio-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Prokaryotic DNA</th>
+          <th>Eukaryotic DNA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Shape</td><td>Circular</td><td>Linear</td></tr>
+        <tr><td>Location</td><td>Cytoplasm (nucleoid)</td><td>Nucleus</td></tr>
+        <tr><td>Associated proteins</td><td>None (no histones)</td><td>Histones</td></tr>
+        <tr><td>Introns present?</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Plasmids</td><td>Often present</td><td>Absent (except organelles)</td></tr>
+        <tr><td>Packaging</td><td>Supercoiling</td><td>Nucleosomes → chromatin</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cards scroll-reveal" style="margin-top:28px;">
+    <div class="card">
+      <div class="card-icon">🎭</div>
+      <h3>Histones &amp; Nucleosomes</h3>
+      <p>In eukaryotes, DNA wraps around octamers of histone proteins to form nucleosomes (the "beads on a string" model). Further coiling and compaction produces chromosomes visible during cell division.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h3>Chromosomes</h3>
+      <p>Each chromosome contains a single, extremely long DNA molecule. Humans have 46 chromosomes (23 pairs) in diploid cells. Homologous chromosomes carry the same genes at the same loci but may have different alleles.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔵</div>
+      <h3>Mitochondrial &amp; Chloroplast DNA</h3>
+      <p>Mitochondria and chloroplasts contain their own circular DNA, similar to prokaryotes — supporting the endosymbiotic theory. This DNA is maternally inherited and is not packaged with histones.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 · Structure of RNA & Translation
+══════════════════════════════════════ -->
+<section class="section c3" id="rna-translation">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">03</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Molecular Processes</span>
+      <h2>Structure of RNA &amp; Translation</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>RNA vs DNA:</strong> RNA is single-stranded, contains ribose sugar (not deoxyribose), and uses Uracil (U) instead of Thymine (T). Three main types — mRNA, tRNA, rRNA — each play distinct roles in translation.
+    </div>
+  </div>
+
+  <div class="cards scroll-reveal">
+    <div class="card">
+      <div class="card-icon">📜</div>
+      <h3>mRNA (messenger RNA)</h3>
+      <p>A linear, single-stranded molecule carrying the genetic code from the nucleus to the ribosome. Its sequence of codons (triplets) determines the amino acid sequence of the protein.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <h3>tRNA (transfer RNA)</h3>
+      <p>Cloverleaf-shaped with a specific anticodon loop. Each tRNA carries a specific amino acid to the ribosome. The anticodon pairs with the complementary mRNA codon via hydrogen bonds during translation.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏭</div>
+      <h3>rRNA (ribosomal RNA)</h3>
+      <p>Structural and catalytic component of ribosomes. rRNA combines with ribosomal proteins to form the large and small subunits of the ribosome. It acts as a ribozyme, catalysing peptide bond formation.</p>
+    </div>
+  </div>
+
+  <div class="scroll-reveal" style="margin-top:36px;">
+    <h3 style="font-family:var(--serif); font-size:1.3rem; margin-bottom:16px;">Translation — Step by Step</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <span class="step-num">STEP 01</span>
+        <span class="step-name">Initiation</span>
+        <span class="step-detail">Ribosome assembles on mRNA at start codon AUG; first tRNA (Met) attaches</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">STEP 02</span>
+        <span class="step-name">Elongation</span>
+        <span class="step-detail">tRNAs bring amino acids; peptide bonds form; ribosome moves along mRNA (5'→3')</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">STEP 03</span>
+        <span class="step-name">Termination</span>
+        <span class="step-detail">Stop codon reached (UAA, UAG, UGA); no tRNA binds; ribosome disassembles</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <span class="step-num">STEP 04</span>
+        <span class="step-name">Folding</span>
+        <span class="step-detail">Polypeptide folds into 3D functional protein; may be modified post-translationally</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 · Transcription & Splicing
+══════════════════════════════════════ -->
+<section class="section c4" id="transcription">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">04</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Gene Expression</span>
+      <h2>Transcription &amp; Splicing</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>Transcription</strong> converts the DNA template into a pre-mRNA molecule in the nucleus. The pre-mRNA is then processed (capped, polyadenylated, and spliced) to produce mature mRNA that exits to the cytoplasm.
+    </div>
+  </div>
+
+  <div class="accordion scroll-reveal">
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>1. Initiation of Transcription</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>RNA polymerase binds to the promoter region on the DNA (e.g. TATA box in eukaryotes)</li>
+            <li>The DNA double helix unwinds and unzips via hydrogen bond breakage</li>
+            <li>Transcription factors help RNA polymerase locate and bind the promoter</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>2. Elongation</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>RNA polymerase reads the template strand 3'→5' and synthesises pre-mRNA 5'→3'</li>
+            <li>Free RNA nucleotides (with ribose + Uracil) form complementary base pairs</li>
+            <li>Phosphodiester bonds form between successive nucleotides (condensation reactions)</li>
+            <li>DNA re-zips behind the polymerase as it moves along</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>3. Termination</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>RNA polymerase reaches a terminator sequence on the DNA</li>
+            <li>The pre-mRNA strand is released</li>
+            <li>RNA polymerase detaches; DNA re-zips fully</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>4. Pre-mRNA Processing &amp; Splicing</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li><strong>Introns</strong> (non-coding regions) are removed from pre-mRNA by a spliceosome complex</li>
+            <li><strong>Exons</strong> (coding regions) are joined together to form mature mRNA</li>
+            <li>A <strong>5' methyl-guanosine cap</strong> is added to protect mRNA and aid ribosome binding</li>
+            <li>A <strong>poly-A tail</strong> (multiple adenine nucleotides) is added to the 3' end for stability</li>
+            <li>Alternative splicing allows one gene to produce multiple different proteins</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-reveal" style="margin-top:28px;">
+    <div class="key-terms">
+      <span class="term">Intron<span class="term-def">Non-coding sequences within a gene, present in pre-mRNA but removed during splicing.</span></span>
+      <span class="term">Exon<span class="term-def">Coding sequences that remain in the mature mRNA after splicing and are translated.</span></span>
+      <span class="term">Spliceosome<span class="term-def">A complex of snRNPs (small nuclear ribonucleoproteins) that catalyses splicing of introns from pre-mRNA.</span></span>
+      <span class="term">RNA polymerase<span class="term-def">Enzyme that synthesises RNA from a DNA template during transcription.</span></span>
+      <span class="term">Promoter<span class="term-def">A specific DNA sequence that RNA polymerase binds to initiate transcription.</span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 · Genetic Diversity
+══════════════════════════════════════ -->
+<section class="section c5" id="genetic-diversity">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">05</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Genetics & Evolution</span>
+      <h2>Genetic Diversity</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>Genetic diversity</strong> is the variety of alleles within a population. It arises from meiosis and mutation, and is the raw material for natural selection and evolution.
+    </div>
+  </div>
+
+  <div class="accordion scroll-reveal">
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🔀 Meiosis — Creating Genetic Variation</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Meiosis produces 4 genetically unique haploid gametes from one diploid cell</li>
+            <li><strong>Crossing over (Prophase I):</strong> homologous chromosomes exchange segments → new allele combinations (recombinant chromosomes)</li>
+            <li><strong>Independent assortment (Metaphase I):</strong> random orientation of bivalents → 2²³ possible combinations in humans</li>
+            <li><strong>Random fertilisation:</strong> any sperm can fuse with any egg, enormously increasing diversity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>⚡ Mutation</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li><strong>Gene (point) mutations:</strong> substitution, insertion, deletion of one or more bases in DNA</li>
+            <li>Substitution → may be silent (same amino acid), missense (different amino acid), or nonsense (premature stop codon)</li>
+            <li>Insertions/deletions cause <em>frameshift mutations</em> — alter all downstream codons, usually catastrophic</li>
+            <li><strong>Chromosomal mutations:</strong> changes in chromosome number (e.g. non-disjunction → trisomy 21) or structure (deletion, inversion, translocation)</li>
+            <li>Mutagenic agents: ionising radiation, UV light, certain chemicals (e.g. benzene)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🌿 Genetic Diversity &amp; Adaptation</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>High genetic diversity = greater potential for adaptation to changing environments</li>
+            <li>Founder effect and population bottlenecks can drastically reduce genetic diversity</li>
+            <li>Genetic drift: random changes in allele frequencies — more significant in small populations</li>
+            <li>Adaptations can be anatomical, physiological, or behavioural</li>
+            <li>Alleles conferring survival advantages increase in frequency over generations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>📊 Types of Natural Selection</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <table class="bio-table" style="margin-top:0;">
+            <thead>
+              <tr><th>Type</th><th>What happens</th><th>Effect on variation</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stabilising</td><td>Intermediate phenotype favoured; extremes selected against</td><td>Decreases variation</td><td>Human birth weight</td></tr>
+              <tr><td>Directional</td><td>One extreme phenotype favoured</td><td>Shifts mean; may reduce variation</td><td>Antibiotic resistance</td></tr>
+              <tr><td>Disruptive</td><td>Both extremes favoured; intermediate selected against</td><td>Increases variation; may lead to speciation</td><td>Beak size in Darwin's finches</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 · Biodiversity
+══════════════════════════════════════ -->
+<section class="section c6" id="biodiversity">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">06</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Ecology & Classification</span>
+      <h2>Biodiversity</h2>
+    </div>
+  </div>
+
+  <div class="scroll-reveal">
+    <div class="highlight-box">
+      <strong>Biodiversity</strong> encompasses species diversity, genetic diversity, and ecosystem diversity. It is measured, monitored, and threatened by human activity — understanding it is critical for conservation.
+    </div>
+  </div>
+
+  <div class="accordion scroll-reveal">
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🐾 Species & Taxonomy</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>A <strong>species</strong> (biological species concept): a group of organisms able to interbreed and produce fertile offspring</li>
+            <li>Taxonomy is the science of classifying organisms. Hierarchy: <strong>Domain → Kingdom → Phylum → Class → Order → Family → Genus → Species</strong></li>
+            <li>Binomial nomenclature (Linnaeus): two-part Latin name — <em>Genus species</em> (e.g. <em>Homo sapiens</em>)</li>
+            <li>Three-domain system (Woese): Bacteria, Archaea, Eukarya — based on ribosomal RNA sequences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🌳 Diversity Within a Community</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>A <strong>community</strong>: all organisms of different species living in the same habitat at the same time</li>
+            <li>Species richness: number of different species in a community</li>
+            <li>Species evenness: how equal the population sizes of different species are</li>
+            <li>Species diversity index (SDI): combines both richness and evenness — higher SDI = more diverse community</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>⚠️ Species Diversity &amp; Human Activities</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li>Habitat destruction (deforestation, urbanisation) is the greatest threat to biodiversity</li>
+            <li>Monoculture farming reduces genetic and species diversity significantly</li>
+            <li>Pollution (eutrophication, pesticides) disrupts food webs and kills sensitive species</li>
+            <li>Overexploitation (overfishing, poaching) depletes populations below sustainable levels</li>
+            <li>Invasive species outcompete and displace native species</li>
+            <li>Climate change shifts habitats and alters species distributions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🔭 Investigating Diversity</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li><strong>Random sampling:</strong> placing quadrats randomly using random number coordinates — avoids bias</li>
+            <li><strong>Systematic sampling:</strong> along a transect (belt or line) to detect changes across environmental gradients</li>
+            <li><strong>Mark-release-recapture</strong> (Lincoln Index): estimates animal population size; assumes marks don't affect survival/behaviour</li>
+            <li>Percentage cover, frequency, and density used for plants; pitfall traps, Tullgren funnel for invertebrates</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>📐 Quantitative Investigations of Variation</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li><strong>Mean (x̄):</strong> average value; useful for normal distributions</li>
+            <li><strong>Standard deviation (s):</strong> measures spread/variability of data around the mean — large SD = high variation</li>
+            <li><strong>Standard error:</strong> indicates reliability of the mean — smaller SE = more reliable estimate</li>
+            <li><strong>Student's t-test:</strong> tests whether two means are significantly different; requires normal distribution and continuous data</li>
+            <li><strong>Spearman's rank correlation:</strong> tests strength/direction of correlation between two ranked variables</li>
+            <li>p-value ≤ 0.05 = statistically significant result (less than 5% probability the result is due to chance)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-head" onclick="toggle(this)">
+        <span>🗂 Classification</span>
+        <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body">
+        <div class="acc-body-inner">
+          <ul>
+            <li><strong>Phylogeny:</strong> evolutionary relationships between organisms based on shared ancestry</li>
+            <li>Phylogenetic trees constructed using morphological, biochemical, and molecular evidence (DNA/protein sequences)</li>
+            <li><strong>Cladistics:</strong> classification based on shared derived characteristics (synapomorphies)</li>
+            <li>Molecular clocks: rate of mutation used to estimate when two species diverged</li>
+            <li>Dichotomous keys: used to identify unknown organisms through a series of paired statements</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-reveal" style="margin-top:28px;">
+    <h3 style="font-family:var(--serif); font-size:1.2rem; margin-bottom:14px;">Simpson's Diversity Index</h3>
+    <div style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; font-family:var(--mono); font-size:0.95rem;">
+      <p style="color:#94a3b8; margin-bottom:12px;">Used to quantify species diversity in a community:</p>
+      <p style="font-size:1.1rem; color: var(--accent1);">D = 1 − [ Σ n(n−1) / N(N−1) ]</p>
+      <p style="color:#64748b; margin-top:12px; font-size:0.78rem; font-family:var(--sans);">where <em>n</em> = number of individuals of each species, <em>N</em> = total number of all individuals. D ranges from 0 (no diversity) to 1 (infinite diversity).</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 7 · QUIZ
+══════════════════════════════════════ -->
+<section class="section c3" id="quiz">
+<div class="container">
+  <div class="section-header scroll-reveal">
+    <span class="section-num">07</span>
+    <div class="section-title-wrap">
+      <span class="section-tag">Test Yourself</span>
+      <h2>Quick Quiz</h2>
+    </div>
+  </div>
+
+  <div class="quiz-wrap scroll-reveal">
+
+    <div class="quiz-q" id="q1">
+      <p>1. Which base replaces thymine in RNA?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this,'q1',false)">Adenine</button>
+        <button class="quiz-opt" onclick="answer(this,'q1',true)">Uracil</button>
+        <button class="quiz-opt" onclick="answer(this,'q1',false)">Guanine</button>
+        <button class="quiz-opt" onclick="answer(this,'q1',false)">Cytosine</button>
+      </div>
+      <div class="quiz-feedback" style="background:rgba(16,185,129,0.12); color:#6ee7b7;">✓ Correct! RNA uses Uracil (U) instead of Thymine (T) — both pair with Adenine.</div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <p>2. What is the correct order of the protein synthesis stages?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this,'q2',false)">Translation → Transcription → Splicing</button>
+        <button class="quiz-opt" onclick="answer(this,'q2',true)">Transcription → Splicing → Translation</button>
+        <button class="quiz-opt" onclick="answer(this,'q2',false)">Splicing → Translation → Transcription</button>
+        <button class="quiz-opt" onclick="answer(this,'q2',false)">Transcription → Translation → Splicing</button>
+      </div>
+      <div class="quiz-feedback" style="background:rgba(16,185,129,0.12); color:#6ee7b7;">✓ Correct! DNA is transcribed to pre-mRNA, introns are spliced out, then mature mRNA is translated at the ribosome.</div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <p>3. Which type of selection maintains the current mean phenotype, selecting against extremes?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this,'q3',false)">Directional selection</button>
+        <button class="quiz-opt" onclick="answer(this,'q3',false)">Disruptive selection</button>
+        <button class="quiz-opt" onclick="answer(this,'q3',true)">Stabilising selection</button>
+        <button class="quiz-opt" onclick="answer(this,'q3',false)">Artificial selection</button>
+      </div>
+      <div class="quiz-feedback" style="background:rgba(16,185,129,0.12); color:#6ee7b7;">✓ Correct! Stabilising selection favours the intermediate phenotype, reducing variation over time.</div>
+    </div>
+
+    <div class="quiz-q" id="q4">
+      <p>4. What is a codon?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this,'q4',false)">A sequence of 3 DNA bases on the template strand</button>
+        <button class="quiz-opt" onclick="answer(this,'q4',false)">A sequence of 3 bases on tRNA</button>
+        <button class="quiz-opt" onclick="answer(this,'q4',true)">A sequence of 3 bases on mRNA coding for one amino acid</button>
+        <button class="quiz-opt" onclick="answer(this,'q4',false)">A non-coding sequence removed during splicing</button>
+      </div>
+      <div class="quiz-feedback" style="background:rgba(16,185,129,0.12); color:#6ee7b7;">✓ Correct! A codon is 3 consecutive bases on mRNA. The complementary tRNA sequence is the anticodon.</div>
+    </div>
+
+    <div class="quiz-q" id="q5">
+      <p>5. Which process during meiosis involves the exchange of genetic material between homologous chromosomes?</p>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this,'q5',false)">Independent assortment</button>
+        <button class="quiz-opt" onclick="answer(this,'q5',true)">Crossing over</button>
+        <button class="quiz-opt" onclick="answer(this,'q5',false)">Non-disjunction</button>
+        <button class="quiz-opt" onclick="answer(this,'q5',false)">Cytokinesis</button>
+      </div>
+      <div class="quiz-feedback" style="background:rgba(16,185,129,0.12); color:#6ee7b7;">✓ Correct! Crossing over (chiasmata formation) occurs in Prophase I, creating new allele combinations on chromosomes.</div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Year 12 Biology · Genetic Information · A-Level Study Guide</p>
+    <p style="margin-top:6px; font-size:0.7rem;">Click section headers to expand · Hover terms for definitions</p>
+  </div>
+</footer>
+
+<script>
+  // Accordion toggle
+  function toggle(head) {
+    const item = head.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Quiz answer
+  function answer(btn, qId, correct) {
+    const q = document.getElementById(qId);
+    if (q.classList.contains('answered')) return;
+    q.classList.add('answered');
+    const opts = q.querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.disabled = true; });
+    if (correct) {
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      // Highlight correct one
+      opts.forEach(o => {
+        if (o.onclick.toString().includes('true')) o.classList.add('correct');
+      });
+      const fb = q.querySelector('.quiz-feedback');
+      fb.style.background = 'rgba(239,68,68,0.1)';
+      fb.style.color = '#fca5a5';
+      fb.textContent = '✗ Not quite — check the correct answer highlighted above.';
+    }
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
